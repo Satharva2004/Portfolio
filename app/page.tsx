@@ -175,6 +175,7 @@ const skills = [
 const experience = [
   {
     company: "KPMG India",
+    logo: "/images/kpmg-logo.png",
     role: "Analyst (Internship)",
     time: "Jan 2026 - Present",
     points: [
@@ -185,6 +186,7 @@ const experience = [
   },
   {
     company: "Schbang",
+    logo: "/images/schbang-logo.svg",
     role: "AI Engineer (Internship)",
     time: "May 2025 - Nov 2026",
     points: [
@@ -400,7 +402,14 @@ export default function Home() {
               {experience.map((e) => (
                 <div key={e.company}>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-medium text-zinc-900">
+                    <p className="flex items-center gap-2 font-medium text-zinc-900">
+                      <Image
+                        src={e.logo}
+                        alt={`${e.company} logo`}
+                        width={28}
+                        height={28}
+                        className="h-6 w-6 shrink-0 object-contain"
+                      />
                       {e.role} · {e.company}
                     </p>
                     <p className="text-sm text-zinc-500">{e.time}</p>
