@@ -20,6 +20,25 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  /* Scales all rem-based sizing (Tailwind spacing + type) down on
+     larger screens for a tighter, "zoomed out" (~65%) look, while
+     staying legible on small phones. */
+  font-size: 13px;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 10.4px;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -28,4 +47,53 @@ body {
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.sticker {
+  transform: rotate(var(--r, 0deg));
+  transition: transform 150ms ease;
+  cursor: pointer;
+}
+
+.sticker:hover {
+  animation: sticker-wiggle 0.5s ease-in-out infinite;
+}
+
+.sticker:active {
+  animation: none;
+  transform: rotate(var(--r, 0deg)) scale(0.96);
+  transition: transform 80ms ease;
+}
+
+@keyframes sticker-wiggle {
+  0%,
+  100% {
+    transform: rotate(calc(var(--r, 0deg) - 2.5deg)) scale(1.03);
+  }
+  50% {
+    transform: rotate(calc(var(--r, 0deg) + 2.5deg)) scale(1.03);
+  }
+}
+
+.sticker-flip {
+  transform: rotate(var(--r, 0deg)) scaleX(-1);
+}
+
+.sticker-flip:hover {
+  animation: sticker-wiggle-flip 0.5s ease-in-out infinite;
+}
+
+.sticker-flip:active {
+  animation: none;
+  transform: rotate(var(--r, 0deg)) scaleX(-1) scale(0.96);
+}
+
+@keyframes sticker-wiggle-flip {
+  0%,
+  100% {
+    transform: rotate(calc(var(--r, 0deg) - 2.5deg)) scaleX(-1) scale(1.03);
+  }
+  50% {
+    transform: rotate(calc(var(--r, 0deg) + 2.5deg)) scaleX(-1) scale(1.03);
+  }
 }
